@@ -1,33 +1,5 @@
 import { create } from "zustand";
-
-export type Chain =
-  | "ethereum"
-  | "polygon"
-  | "arbitrum"
-  | "optimism"
-  | "base"
-  | "solana"
-  | "bitcoin"
-  | "ton";
-
-export type OverlayMode = "full_overlay" | "contoured" | "cutout";
-
-export interface NftItem {
-  id: string;
-  name: string;
-  collection: string;
-  imageUrl: string;
-  chain: Chain;
-  contractAddress: string;
-  tokenId: string;
-  preparedImageUrl?: string;
-}
-
-export interface FaceAssignment {
-  faceIndex: number;
-  nft: NftItem | null;
-  overlayMode: OverlayMode;
-}
+import type { Chain, OverlayMode, NftItem, FaceAssignment } from "@/types";
 
 interface AppState {
   connectedWallets: { chain: Chain; address: string }[];
