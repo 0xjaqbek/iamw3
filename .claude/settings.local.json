@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C D:/iamw3 log --oneline -10)",
+      "WebSearch",
+      "Bash(npx:*)",
+      "Bash(timeout 30 npm run dev)",
+      "Bash(git add:*)"
+    ]
+  }
+}
