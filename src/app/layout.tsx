@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import "@/styles/globals.css";
-import { cn } from "@/lib/utils";
+import { Providers } from "@/components/providers";
+import { AppShell } from "@/components/layout/app-shell";
+import { Toaster } from "@/components/ui/sonner";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "NFT Face Filter",
@@ -32,9 +34,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={cn("dark", "font-sans", geist.variable)}>
-      <body className={`${geist.variable} font-sans antialiased`}>
-        {children}
+    <html lang="en" className={`dark ${geist.variable}`}>
+      <body className="font-sans antialiased">
+        <Providers>
+          <AppShell>{children}</AppShell>
+          <Toaster />
+        </Providers>
       </body>
     </html>
   );
