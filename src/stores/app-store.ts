@@ -5,6 +5,13 @@ import type {
   FaceAssignment,
   NftFilters,
   WalletConnection,
+  CameraSettings,
+  CameraFacing,
+  TimerDuration,
+  PhotoResolution,
+  DetectedFace,
+  CapturedPhoto,
+  AdjustableFaceBox,
 } from "@/types";
 
 interface AppState {
@@ -40,6 +47,34 @@ interface AppState {
   // Camera state
   capturedPhoto: string | null;
   setCapturedPhoto: (photo: string | null) => void;
+
+  // Camera settings (Plan 3)
+  cameraSettings: CameraSettings;
+  setCameraFacing: (facing: CameraFacing) => void;
+  toggleFlash: () => void;
+  toggleGrid: () => void;
+  setTimerDuration: (duration: TimerDuration) => void;
+  setResolution: (resolution: PhotoResolution) => void;
+
+  // Live face detection results (Plan 3)
+  detectedFaces: DetectedFace[];
+  setDetectedFaces: (faces: DetectedFace[]) => void;
+
+  // Captured photo with metadata (Plan 3)
+  capturedPhotoData: CapturedPhoto | null;
+  setCapturedPhotoData: (photo: CapturedPhoto | null) => void;
+
+  // Adjustable face boxes for post-capture editing (Plan 3)
+  adjustableFaceBoxes: AdjustableFaceBox[];
+  setAdjustableFaceBoxes: (boxes: AdjustableFaceBox[]) => void;
+  updateAdjustableFaceBox: (faceIndex: number, update: Partial<AdjustableFaceBox>) => void;
+  selectFaceBox: (faceIndex: number) => void;
+
+  // Countdown timer state (Plan 3)
+  countdownActive: boolean;
+  countdownRemaining: number;
+  setCountdownActive: (active: boolean) => void;
+  setCountdownRemaining: (seconds: number) => void;
 
   // UI state
   activeTab: "camera" | "collection" | "gallery" | "profile";
@@ -116,6 +151,56 @@ export const useAppStore = create<AppState>((set) => ({
   // Camera
   capturedPhoto: null,
   setCapturedPhoto: (capturedPhoto) => set({ capturedPhoto }),
+
+  // Camera settings (Plan 3)
+  cameraSettings: {
+    facing: "user",
+    flashEnabled: false,
+    gridEnabled: false,
+    timerDuration: 0,
+    resolution: "standard",
+  },
+  setCameraFacing: (facing) =>
+    set((s) => ({ cameraSettings: { ...s.cameraSettings, facing } })),
+  toggleFlash: () =>
+    set((s) => ({ cameraSettings: { ...s.cameraSettings, flashEnabled: !s.cameraSettings.flashEnabled } })),
+  toggleGrid: () =>
+    set((s) => ({ cameraSettings: { ...s.cameraSettings, gridEnabled: !s.cameraSettings.gridEnabled } })),
+  setTimerDuration: (timerDuration) =>
+    set((s) => ({ cameraSettings: { ...s.cameraSettings, timerDuration } })),
+  setResolution: (resolution) =>
+    set((s) => ({ cameraSettings: { ...s.cameraSettings, resolution } })),
+
+  // Live face detection results (Plan 3)
+  detectedFaces: [],
+  setDetectedFaces: (detectedFaces) => set({ detectedFaces }),
+
+  // Captured photo with metadata (Plan 3)
+  capturedPhotoData: null,
+  setCapturedPhotoData: (capturedPhotoData) => set({ capturedPhotoData }),
+
+  // Adjustable face boxes (Plan 3)
+  adjustableFaceBoxes: [],
+  setAdjustableFaceBoxes: (adjustableFaceBoxes) => set({ adjustableFaceBoxes }),
+  updateAdjustableFaceBox: (faceIndex, update) =>
+    set((s) => ({
+      adjustableFaceBoxes: s.adjustableFaceBoxes.map((box) =>
+        box.faceIndex === faceIndex ? { ...box, ...update } : box
+      ),
+    })),
+  selectFaceBox: (faceIndex) =>
+    set((s) => ({
+      adjustableFaceBoxes: s.adjustableFaceBoxes.map((box) => ({
+        ...box,
+        isSelected: box.faceIndex === faceIndex,
+      })),
+    })),
+
+  // Countdown timer state (Plan 3)
+  countdownActive: false,
+  countdownRemaining: 0,
+  setCountdownActive: (countdownActive) => set({ countdownActive }),
+  setCountdownRemaining: (countdownRemaining) => set({ countdownRemaining }),
 
   // UI
   activeTab: "camera",
