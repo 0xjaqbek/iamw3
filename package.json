@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "copy:mediapipe": "node -e \"const fs=require('fs');const path=require('path');const src=path.join('node_modules','@mediapipe','tasks-vision','wasm');const dest=path.join('public','mediapipe','wasm');if(fs.existsSync(src)){fs.mkdirSync(dest,{recursive:true});fs.readdirSync(src).forEach(f=>fs.copyFileSync(path.join(src,f),path.join(dest,f)));console.log('MediaPipe WASM files copied')}else{console.log('MediaPipe WASM source not found, skipping')}\"",
+    "build": "npm run copy:mediapipe && next build",
     "start": "next start",
     "lint": "eslint"
   },

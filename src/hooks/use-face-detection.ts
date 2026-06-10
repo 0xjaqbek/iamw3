@@ -140,9 +140,15 @@ export function useFaceDetection(
 
     async function initDetector() {
       try {
-        const vision = await FilesetResolver.forVisionTasks(
-          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
-        );
+        // Prefer local WASM files, fall back to CDN
+        let vision: Awaited<ReturnType<typeof FilesetResolver.forVisionTasks>>;
+        try {
+          vision = await FilesetResolver.forVisionTasks("/mediapipe/wasm");
+        } catch {
+          vision = await FilesetResolver.forVisionTasks(
+            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
+          );
+        }
 
         if (cancelled) return;
 
