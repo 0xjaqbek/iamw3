@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/stores/app-store";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { TimerDuration, PhotoResolution } from "@/types";
 

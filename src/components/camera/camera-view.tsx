@@ -32,7 +32,6 @@ export function CameraView() {
     isStreaming,
     error: cameraError,
     startCamera,
-    stopCamera,
     switchCamera,
     capturePhoto,
     hasMultipleCameras,
@@ -41,7 +40,6 @@ export function CameraView() {
   const {
     faces,
     isReady: faceDetectorReady,
-    isDetecting,
     error: detectionError,
     startDetection,
     stopDetection,

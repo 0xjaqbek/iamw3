@@ -178,9 +178,10 @@ export function useCamera(options: UseCameraOptions = {}): UseCameraReturn {
     return photo;
   }, [isStreaming, cameraSettings.facing, setCapturedPhotoData, setCapturedPhoto]);
 
-  // Auto-start camera on mount
+  // Auto-start camera on mount — startCamera interacts with external getUserMedia API
   useEffect(() => {
     if (autoStart) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing with external camera API
       startCamera();
     }
     return () => {
@@ -197,6 +198,7 @@ export function useCamera(options: UseCameraOptions = {}): UseCameraReturn {
       return;
     }
     if (isStreaming) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- restarting external camera stream on settings change
       startCamera();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -222,33 +222,39 @@ export function useFaceDetection(
     []
   );
 
-  const runDetectionLoop = useCallback(() => {
-    const detector = detectorRef.current;
-    const video = videoElementRef.current;
+  // Use a ref to hold the loop function so it can reference itself without
+  // triggering the react-hooks/immutability rule on self-referential useCallback.
+  const runDetectionLoopRef = useRef<() => void>(() => {});
 
-    if (!detector || !video || video.readyState < 2) {
-      animationFrameRef.current = requestAnimationFrame(runDetectionLoop);
-      return;
-    }
+  useEffect(() => {
+    runDetectionLoopRef.current = () => {
+      const detector = detectorRef.current;
+      const video = videoElementRef.current;
 
-    const now = performance.now();
-    if (now - lastDetectionTimeRef.current >= detectionIntervalMs) {
-      lastDetectionTimeRef.current = now;
-
-      try {
-        const result = detector.detectForVideo(video, now);
-        const detected = processDetections(
-          result.detections,
-          video.videoWidth,
-          video.videoHeight
-        );
-        setFaces(detected);
-      } catch (err) {
-        console.warn("Face detection frame error:", err);
+      if (!detector || !video || video.readyState < 2) {
+        animationFrameRef.current = requestAnimationFrame(runDetectionLoopRef.current);
+        return;
       }
-    }
 
-    animationFrameRef.current = requestAnimationFrame(runDetectionLoop);
+      const now = performance.now();
+      if (now - lastDetectionTimeRef.current >= detectionIntervalMs) {
+        lastDetectionTimeRef.current = now;
+
+        try {
+          const result = detector.detectForVideo(video, now);
+          const detected = processDetections(
+            result.detections,
+            video.videoWidth,
+            video.videoHeight
+          );
+          setFaces(detected);
+        } catch (err) {
+          console.warn("Face detection frame error:", err);
+        }
+      }
+
+      animationFrameRef.current = requestAnimationFrame(runDetectionLoopRef.current);
+    };
   }, [detectionIntervalMs, processDetections]);
 
   const startDetection = useCallback(
@@ -258,9 +264,9 @@ export function useFaceDetection(
         cancelAnimationFrame(animationFrameRef.current);
       }
       setIsDetecting(true);
-      animationFrameRef.current = requestAnimationFrame(runDetectionLoop);
+      animationFrameRef.current = requestAnimationFrame(runDetectionLoopRef.current);
     },
-    [runDetectionLoop]
+    []
   );
 
   const stopDetection = useCallback(() => {
@@ -308,6 +314,7 @@ export function useFaceDetection(
   useEffect(() => {
     if (!enabled || !isReady) {
       if (isDetecting) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- stopping external detection loop
         stopDetection();
       }
       return;

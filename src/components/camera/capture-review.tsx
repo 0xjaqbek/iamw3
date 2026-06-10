@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppStore } from "@/stores/app-store";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { AdjustableFaceBox, FaceBoundingBox } from "@/types";
+import type { FaceBoundingBox } from "@/types";
 
 interface CaptureReviewProps {
   /** Called when user accepts the capture and proceeds to NFT assignment */

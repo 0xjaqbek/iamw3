@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import type { DetectedFace, NftItem, FaceAssignment } from "@/types";
+import type { DetectedFace } from "@/types";
 import { useAppStore } from "@/stores/app-store";
 
 interface FaceOverlayProps {
