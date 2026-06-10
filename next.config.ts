@@ -7,7 +7,13 @@ const withSerwist = withSerwistInit({
 });
 
 const nextConfig = {
-  turbopack: {},
+  turbopack: {
+    resolveAlias: {
+      // wagmi's tempo/Connectors.js dynamically imports 'accounts' which
+      // doesn't exist as a standalone package — stub it for Turbopack builds
+      accounts: "./src/lib/stubs/accounts.ts",
+    },
+  },
   images: {
     remotePatterns: [
       { protocol: "https" as const, hostname: "**" },
