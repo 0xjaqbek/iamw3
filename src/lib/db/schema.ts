@@ -99,6 +99,20 @@ export const discountCodes = pgTable("discount_codes", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const nftCache = pgTable("nft_cache", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  chain: chainEnum("chain").notNull(),
+  contractAddress: text("contract_address").notNull(),
+  tokenId: text("token_id").notNull(),
+  name: text("name"),
+  collection: text("collection"),
+  originalImageUrl: text("original_image_url").notNull(),
+  cachedImageUrl: text("cached_image_url"),
+  metadata: text("metadata"), // JSON string of additional metadata
+  lastFetched: timestamp("last_fetched").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // Type exports for use across the app
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
@@ -106,3 +120,5 @@ export type Wallet = typeof wallets.$inferSelect;
 export type GalleryPost = typeof galleryPosts.$inferSelect;
 export type Payment = typeof payments.$inferSelect;
 export type DiscountCode = typeof discountCodes.$inferSelect;
+export type NftCacheEntry = typeof nftCache.$inferSelect;
+export type NewNftCacheEntry = typeof nftCache.$inferInsert;
