@@ -40,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Python
+__pycache__/
+*.pyc
+
 # MediaPipe WASM files (copied at build time)
 public/mediapipe/
