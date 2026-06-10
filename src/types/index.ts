@@ -93,3 +93,47 @@ export interface NftFilters {
   collection: string | "all";
   search: string;
 }
+
+// --- Camera & Face Detection Types (Plan 3) ---
+
+export type CameraFacing = "user" | "environment";
+
+export type TimerDuration = 0 | 3 | 5 | 10;
+
+export type PhotoResolution = "standard" | "high";
+
+export interface CameraSettings {
+  facing: CameraFacing;
+  flashEnabled: boolean;
+  gridEnabled: boolean;
+  timerDuration: TimerDuration;
+  resolution: PhotoResolution;
+}
+
+export interface FaceBoundingBox {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface DetectedFace {
+  index: number;
+  boundingBox: FaceBoundingBox;
+  area: number;
+  label: string;
+}
+
+export interface CapturedPhoto {
+  dataUrl: string;
+  width: number;
+  height: number;
+  timestamp: number;
+}
+
+export interface AdjustableFaceBox {
+  faceIndex: number;
+  boundingBox: FaceBoundingBox;
+  isSelected: boolean;
+  label: string;
+}
