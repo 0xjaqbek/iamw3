@@ -1,12 +1,18 @@
+"use client";
+
+import { CollectionHeader } from "@/components/collection/collection-header";
+import { CollectionFilters } from "@/components/collection/collection-filters";
+import { NftGrid } from "@/components/collection/nft-grid";
+import { useAppStore } from "@/stores/app-store";
+
 export default function CollectionPage() {
+  const nfts = useAppStore((s) => s.nfts);
+
   return (
-    <div className="flex min-h-[calc(100vh-7.5rem)] flex-col items-center justify-center p-4">
-      <div className="rounded-2xl border border-dashed border-border p-12 text-center">
-        <p className="text-lg font-medium">NFT Collection</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Wallet connection &amp; NFT fetching in Plan 2
-        </p>
-      </div>
+    <div className="flex flex-col gap-4 p-4">
+      <CollectionHeader />
+      {nfts.length > 0 && <CollectionFilters />}
+      <NftGrid />
     </div>
   );
 }
