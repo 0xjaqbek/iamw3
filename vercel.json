@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "installCommand": "npm install && pip install -r requirements.txt",
+  "rewrites": [
+    {
+      "source": "/api/render",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/remove-background",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/index"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "runtime": "@vercel/python@4",
+      "maxDuration": 60,
+      "memory": 3009
+    }
+  }
+}
