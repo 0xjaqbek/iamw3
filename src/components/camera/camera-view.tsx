@@ -144,11 +144,14 @@ export function CameraView() {
 
   // Handle accept (proceed to NFT assignment)
   const handleAccept = useCallback(() => {
-    // The face assignments and captured photo are already in the store.
-    // Navigation to the assignment UI would happen here.
-    // For now, this is a placeholder that can be wired up in a later plan.
-    console.log("Proceeding to NFT assignment with", capturedPhotoData, useAppStore.getState().adjustableFaceBoxes);
-  }, [capturedPhotoData]);
+    // Store the captured photo data URL for the pipeline
+    if (capturedPhotoData) {
+      setCapturedPhoto(capturedPhotoData.dataUrl);
+    }
+
+    // Transition to assignment flow step
+    useAppStore.getState().setFlowStep("assignment");
+  }, [capturedPhotoData, setCapturedPhoto]);
 
   // Grid overlay component
   const GridOverlayElement = cameraSettings.gridEnabled && mode === "live" ? (

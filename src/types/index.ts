@@ -36,15 +36,24 @@ export interface FaceAssignment {
   overlayMode: OverlayMode;
 }
 
+/**
+ * Full render request payload (used internally; sent as FormData).
+ */
 export interface RenderRequest {
   photoBase64: string;
   faces: FaceDetection[];
   assignments: FaceAssignment[];
+  adjustments?: FaceBoundingBoxAdjustment[];
 }
 
+/**
+ * Response from the render endpoint.
+ */
 export interface RenderResponse {
   imageUrl: string;
   thumbnailUrl: string;
+  renderTimeMs?: number;
+  watermarked?: boolean;
 }
 
 export interface WalletConnection {
@@ -142,3 +151,36 @@ export interface PreparedNftMeta {
   nftId: string;
   preparedImageBase64: string;
 }
+
+/**
+ * Adjustment applied by the user to a face bounding box.
+ * Values are pixel deltas from the detected position.
+ */
+export interface FaceBoundingBoxAdjustment {
+  faceIndex: number;
+  dx: number;
+  dy: number;
+  dWidth: number;
+  dHeight: number;
+}
+
+/**
+ * Serialized assignment sent to the render API.
+ */
+export interface SerializedAssignment {
+  faceIndex: number;
+  overlayMode: OverlayMode;
+  nftImageUrl: string | null;
+  nftId: string | null;
+  nftName: string | null;
+}
+
+/**
+ * Camera page flow state.
+ */
+export type CameraFlowStep =
+  | "camera"
+  | "review"
+  | "assignment"
+  | "rendering"
+  | "result";

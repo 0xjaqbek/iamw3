@@ -12,6 +12,10 @@ import type {
   DetectedFace,
   CapturedPhoto,
   AdjustableFaceBox,
+  FaceBoundingBoxAdjustment,
+  FaceDetection,
+  RenderResponse,
+  CameraFlowStep,
 } from "@/types";
 
 interface AppState {
@@ -75,6 +79,18 @@ interface AppState {
   countdownRemaining: number;
   setCountdownActive: (active: boolean) => void;
   setCountdownRemaining: (seconds: number) => void;
+
+  // Bounding box adjustments (Plan 6)
+  boundingBoxAdjustments: FaceBoundingBoxAdjustment[];
+  setBoundingBoxAdjustments: (adjustments: FaceBoundingBoxAdjustment[]) => void;
+  updateBoundingBoxAdjustment: (faceIndex: number, update: Partial<FaceBoundingBoxAdjustment>) => void;
+
+  // Pipeline / flow (Plan 6)
+  flowStep: CameraFlowStep;
+  setFlowStep: (step: CameraFlowStep) => void;
+  renderResult: RenderResponse | null;
+  setRenderResult: (result: RenderResponse | null) => void;
+  resetSession: () => void;
 
   // Sync prepared images from IndexedDB into the nfts array
   syncPreparedNft: (nftId: string, preparedImageUrl: string) => void;
@@ -204,6 +220,31 @@ export const useAppStore = create<AppState>((set) => ({
   countdownRemaining: 0,
   setCountdownActive: (countdownActive) => set({ countdownActive }),
   setCountdownRemaining: (countdownRemaining) => set({ countdownRemaining }),
+
+  // Bounding box adjustments (Plan 6)
+  boundingBoxAdjustments: [],
+  setBoundingBoxAdjustments: (boundingBoxAdjustments) => set({ boundingBoxAdjustments }),
+  updateBoundingBoxAdjustment: (faceIndex, update) =>
+    set((s) => ({
+      boundingBoxAdjustments: s.boundingBoxAdjustments.map((a) =>
+        a.faceIndex === faceIndex ? { ...a, ...update } : a
+      ),
+    })),
+
+  // Pipeline / flow (Plan 6)
+  flowStep: "camera" as CameraFlowStep,
+  setFlowStep: (flowStep) => set({ flowStep }),
+  renderResult: null as RenderResponse | null,
+  setRenderResult: (renderResult) => set({ renderResult }),
+  resetSession: () =>
+    set({
+      capturedPhoto: null,
+      detectedFaces: [],
+      faceAssignments: [],
+      boundingBoxAdjustments: [],
+      flowStep: "camera" as CameraFlowStep,
+      renderResult: null,
+    }),
 
   // Sync prepared images
   syncPreparedNft: (nftId, preparedImageUrl) =>
