@@ -76,6 +76,9 @@ interface AppState {
   setCountdownActive: (active: boolean) => void;
   setCountdownRemaining: (seconds: number) => void;
 
+  // Sync prepared images from IndexedDB into the nfts array
+  syncPreparedNft: (nftId: string, preparedImageUrl: string) => void;
+
   // UI state
   activeTab: "camera" | "collection" | "gallery" | "profile";
   setActiveTab: (tab: AppState["activeTab"]) => void;
@@ -201,6 +204,14 @@ export const useAppStore = create<AppState>((set) => ({
   countdownRemaining: 0,
   setCountdownActive: (countdownActive) => set({ countdownActive }),
   setCountdownRemaining: (countdownRemaining) => set({ countdownRemaining }),
+
+  // Sync prepared images
+  syncPreparedNft: (nftId, preparedImageUrl) =>
+    set((s) => ({
+      nfts: s.nfts.map((nft) =>
+        nft.id === nftId ? { ...nft, preparedImageUrl } : nft
+      ),
+    })),
 
   // UI
   activeTab: "camera",

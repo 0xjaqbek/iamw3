@@ -137,3 +137,8 @@ export interface AdjustableFaceBox {
   isSelected: boolean;
   label: string;
 }
+
+export interface PreparedNftMeta {
+  nftId: string;
+  preparedImageBase64: string;
+}
